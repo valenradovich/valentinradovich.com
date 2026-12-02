@@ -1,5 +1,6 @@
 ---
 title: idols and heroes
+description: An essay on why having heroes matters and how admiring someone exceptional can challenge your idea of what is possible.
 date: '2025-12-22'
 published: true 
 ---

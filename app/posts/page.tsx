@@ -1,6 +1,27 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { Layout } from "@/components/layout"
 import { getSortedPostsData } from "@/lib/posts"
+import { site, siteUrl } from "@/lib/site"
+
+const title = "Posts"
+const description = `Technical notes and personal essays by ${site.name} on machine learning, software engineering, and building products.`
+const url = siteUrl("/posts")
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: {
+    type: "website",
+    url,
+    title: `${title} | ${site.name}`,
+    description,
+    siteName: site.name,
+    locale: "en_US",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
+  },
+}
 
 export default function PostsPage() {
   // Only show published posts
@@ -46,4 +67,4 @@ export default function PostsPage() {
       </article>
     </Layout>
   )
-} 
+}
