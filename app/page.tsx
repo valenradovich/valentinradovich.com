@@ -1,16 +1,51 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { Layout } from "@/components/layout";
-import { getSortedPostsData } from "@/lib/posts";
+import { person, site, siteUrl } from "@/lib/site";
+
+export const metadata: Metadata = {
+	alternates: { canonical: site.url },
+	openGraph: {
+		type: "profile",
+		url: site.url,
+		title: site.name,
+		description: site.socialDescription,
+		siteName: site.name,
+		locale: "en_US",
+	},
+};
 
 export default function Home() {
-	// Only show published posts on homepage
-	const _posts = getSortedPostsData(false).slice(0, 3);
-
 	return (
 		<Layout>
+			<JsonLd data={{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@type": "WebSite",
+						"@id": siteUrl("/#website"),
+						url: site.url,
+						name: site.name,
+						publisher: { "@id": person["@id"] },
+					},
+					{
+						"@type": "ProfilePage",
+						url: site.url,
+						name: site.name,
+						description: site.description,
+						isPartOf: { "@id": siteUrl("/#website") },
+						mainEntity: {
+							...person,
+							jobTitle: site.jobTitle,
+							sameAs: Object.values(site.profiles),
+						},
+					},
+				],
+			}} />
 			<header className="mb-6 text-center">
 				<h1 className="text-6xl font-normal leading-tight">
-					Valentin Radovich
+					{site.name}
 				</h1>
 			</header>
 			<div className="text-left">
@@ -45,7 +80,7 @@ export default function Home() {
 						posts
 					</Link>
 					<Link
-						href="https://x.com/radovichvalen"
+						href={site.profiles.x}
 						target="_blank"
 						rel="noopener noreferrer"
 						className="underline hover:no-underline"
@@ -53,7 +88,7 @@ export default function Home() {
 						x
 					</Link>
 					<Link
-						href="https://github.com/valenradovich"
+						href={site.profiles.github}
 						target="_blank"
 						rel="noopener noreferrer"
 						className="underline hover:no-underline"

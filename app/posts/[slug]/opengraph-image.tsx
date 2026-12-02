@@ -10,8 +10,9 @@ export const size = {
 };
 export const contentType = "image/png";
 
-export default async function Image({ params }: { params: { slug: string } }) {
-	const post = await getPostData(params.slug);
+export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
+	const { slug } = await params;
+	const post = getPostData(slug);
 	const title = post?.title || "Blog Post";
 
 	const instrumentSerif = await fetch(

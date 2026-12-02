@@ -1,5 +1,6 @@
 ---
 title: why i do what i do
+description: A personal essay about the difference between passion and obsession, and what keeps me coming back to the work I care about.
 date: '2025-05-27'
 published: true
 ---

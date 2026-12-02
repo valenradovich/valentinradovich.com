@@ -1,5 +1,6 @@
 ---
 title: how a raw genius trained himself to be a reasoning LLM model (almost)
+description: A practical introduction to how DeepSeek-R1-Zero learned to reason with reinforcement learning and Group Relative Policy Optimization (GRPO).
 date: '2025-02-01'
 published: true
 ---

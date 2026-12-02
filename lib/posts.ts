@@ -7,18 +7,10 @@ const postsDirectory = path.join(process.cwd(), 'content/posts')
 export interface Post {
   slug: string
   title: string
+  description?: string
   date: string
   content: string
   published: boolean
-}
-
-export function getAllPostSlugs() {
-  const fileNames = fs.readdirSync(postsDirectory)
-  return fileNames.map(fileName => {
-    return {
-      slug: fileName.replace(/\.md$/, '')
-    }
-  })
 }
 
 export function getSortedPostsData(includeUnpublished = false): Post[] {
@@ -42,7 +34,7 @@ export function getSortedPostsData(includeUnpublished = false): Post[] {
       slug,
       content: matterResult.content,
       published,
-      ...(matterResult.data as { title: string; date: string })
+      ...(matterResult.data as Pick<Post, 'title' | 'date' | 'description'>)
     }
   })
 
@@ -62,8 +54,16 @@ export function getSortedPostsData(includeUnpublished = false): Post[] {
 }
 
 export function getPostData(slug: string, includeUnpublished = false): Post | null {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null
+
   const fullPath = path.join(postsDirectory, `${slug}.md`)
-  const fileContents = fs.readFileSync(fullPath, 'utf8')
+  let fileContents: string
+  try {
+    fileContents = fs.readFileSync(fullPath, 'utf8')
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null
+    throw error
+  }
 
   // use gray-matter to parse the post metadata section
   const matterResult = matter(fileContents)
@@ -81,6 +81,6 @@ export function getPostData(slug: string, includeUnpublished = false): Post | nu
     slug,
     content: matterResult.content,
     published,
-    ...(matterResult.data as { title: string; date: string })
+    ...(matterResult.data as Pick<Post, 'title' | 'date' | 'description'>)
   }
-} 
+}

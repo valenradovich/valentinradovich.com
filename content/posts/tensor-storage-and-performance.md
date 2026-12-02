@@ -1,5 +1,6 @@
 ---
 title: why tensors perform insanely faster than lists?  — an introduction to storage
+description: A comparison of PyTorch tensors and Python lists, from memory layout and storage overhead to why contiguous data can be faster.
 date: '2024-11-14'
 published: true
 ---

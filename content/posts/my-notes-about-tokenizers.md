@@ -1,5 +1,6 @@
 ---
 title: my notes about tokenizers
+description: Notes on building a tokenizer from scratch, covering how language models encode text, vocabulary size, and tokenization across languages.
 date: '2024-06-29'
 published: true
 ---
