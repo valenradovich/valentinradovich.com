@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 	openGraph: {
 		type: "profile",
 		url: site.url,
-		title: site.title,
-		description: site.description,
+		title: site.name,
+		description: site.socialDescription,
 		siteName: site.name,
 		locale: "en_US",
 	},
@@ -32,7 +32,7 @@ export default function Home() {
 					{
 						"@type": "ProfilePage",
 						url: site.url,
-						name: site.title,
+						name: site.name,
 						description: site.description,
 						isPartOf: { "@id": siteUrl("/#website") },
 						mainEntity: {
@@ -53,7 +53,7 @@ export default function Home() {
 					relentless. lean. obsessive.
 				</p>
 				<p className="mb-4 text-[17px] leading-[1.6]">
-					software engineer driven by craft, simplicity, speed, and user experience - making{" "}
+					engineer driven by craft, simplicity, speed, and user experience - making{" "}
 					<Link
 						href="https://melian.com"
 						target="_blank"

@@ -1,7 +1,7 @@
 export const site = {
   url: "https://www.valentinradovich.com/",
   name: "Valentin Radovich",
-  title: "Valentin Radovich | Software Engineer",
+  socialDescription: "building stuff",
   description: "Personal site of Valentin Radovich, a software engineer from Argentina based in San Francisco. Read his notes on software, machine learning, and building products.",
   jobTitle: "Software Engineer",
   profiles: {

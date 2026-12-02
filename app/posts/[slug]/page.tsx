@@ -24,14 +24,13 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   const url = siteUrl(`/posts/${post.slug}`)
 
   return {
-    title: post.title,
     description,
     authors: [{ name: site.name, url: site.url }],
     alternates: { canonical: url },
     openGraph: {
       type: "article",
-      title: `${post.title} | ${site.name}`,
-      description,
+      title: site.name,
+      description: site.socialDescription,
       url,
       siteName: site.name,
       locale: "en_US",
@@ -66,16 +65,11 @@ export default async function PostPage({ params }: PostPageProps) {
       <article className="my-16">
         <h1 className="text-6xl font-normal mb-4 text-center">{post.title}</h1>
         <div className="mb-12 text-base text-center opacity-70">
-          By <Link href="/" className="underline hover:no-underline">{site.name}</Link>
-          {" · "}
-          <time dateTime={post.date}>
-            {new Date(post.date).toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-              timeZone: "UTC",
-            })}
-          </time>
+          {new Date(post.date).toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          })}
         </div>
         <div className="prose-xl mx-auto text-xl">
           <MarkdownRenderer content={post.content} />
